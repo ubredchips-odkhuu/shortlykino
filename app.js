@@ -1,6 +1,6 @@
 // Shortlykino.mn — хөтчийн код. Бүх төлбөр, эрхийг сервер (api/) шалгана.
 {
-const PIXEL_ID = ''; // Meta Pixel ID-аа энд бичнэ, жишээ нь '1234567890'
+const PIXEL_ID = '993946659654823';
 const PLANS = [
   { id: 'w', t: '7 хоног', price: 9900, per: '/7 хоног' },
   { id: 'm', t: '1 сар', price: 24900, per: '/сар', best: 1 }
