@@ -1,4 +1,4 @@
-import { db, verifyApi, currentUser, PLANS, bad } from '../../lib/core.js';
+import { db, verifyApi, currentUser, entitlements, canWatch, PLANS, bad } from '../../lib/core.js';
 
 // Захиалга үүсгэж QPay нэхэмжлэх гаргана. Үнийг зөвхөн серверт тооцно.
 export default async function handler(req, res) {
@@ -19,6 +19,9 @@ export default async function handler(req, res) {
     if (!f) return bad(res, 400, 'Кино олдсонгүй');
     if (kind === 'film' && f.status !== 'live') return bad(res, 400, 'Кино хараахан гараагүй');
     if (kind === 'pre' && (f.status === 'live' || !f.pre_price)) return bad(res, 400, 'Урьдчилсан захиалга боломжгүй');
+    const ent = await entitlements(user);
+    if (kind === 'film' && canWatch({ ...f, free_parts: 0 }, ent, 99)) return bad(res, 409, 'Та энэ киног үзэх эрхтэй байна.');
+    if (kind === 'pre' && (ent.pre.includes(f.id) || ent.planUntil)) return bad(res, 409, 'Та энэ киног аль хэдийн захиалсан эсвэл гишүүнчлэлтэй байна.');
     amount = kind === 'pre' ? f.pre_price : f.price;
     description = `Shortlykino ${kind === 'pre' ? 'урьдчилсан захиалга' : 'кино'}: ${f.title}`.slice(0, 100);
   } else return bad(res, 400, 'Төрөл буруу');

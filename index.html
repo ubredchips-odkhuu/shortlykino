@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shortly Кино</title>
+<title>Shortlykino.mn — Зөвхөн гоё кино</title>
 <link rel="icon" href="mark.png">
-<meta name="claude:search" content="Монгол домгийг AI-аар кино болгон 7 хоног бүр гаргадаг онлайн кино сайтын ажилладаг загвар. Хэрэглэгч утасны дугаараар нэг алхмаар бүртгүүлж, киноны эхний хэсгийг үнэгүй үзээд, QPay эсвэл банкны аппаар кино худалдаж авах юм уу 7 хоног, сарын багц авна. Цэнхэр, хар хөх брэндийн өнгөтэй, киноны хальсан S логотой, кино театрын уур амьсгалтай, видеон дээр лого болон хэрэглэгчийн усан тэмдэгтэй. Pay-per-view, стриминг дэлгүүр.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shortlykino.mn/">
+<meta property="og:image" content="https://shortlykino.mn/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Shortlykino.mn — Зөвхөн гоё кино">
 <meta property="og:description" content="Монгол домог, гайхалтай түүхийг AI технологиор кино болгон хүргэнэ. 7 хоног бүр нэг шинэ кино.">
 <meta name="description" content="Shortlykino.mn нь Монгол домог, гайхалтай түүхийг AI технологиор кино болгон үзэгчдэд ойлгомжтой хүргэж өв, соёлоо түгээн дэлгэрүүлнэ.">
@@ -25,7 +28,6 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<!-- Meta Pixel: app.js доторх PIXEL_ID-д дугаараа бичнэ -->
 </head>
 <body>
 
@@ -41,7 +43,7 @@ nav{display:flex;gap:4px;margin-left:auto}
 nav a{color:#5b6080;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}
 nav a:hover{color:#13104a;background:#f0f1f8}
 #authBtn{min-height:40px;padding:0 16px}
-@media(max-width:700px){nav{display:none}#authBtn{margin-left:auto}}
+@media(max-width:700px){header nav{order:3;width:100%;display:flex;gap:18px;overflow-x:auto;font-size:14px;padding-bottom:6px}header .wrap{flex-wrap:wrap;height:auto;padding-block:10px 4px;row-gap:6px}#authBtn{margin-left:auto}}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="Shortlykino.mn — Зөвхөн гоё кино"></a>

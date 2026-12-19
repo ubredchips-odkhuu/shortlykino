@@ -9,7 +9,7 @@ const WTXT = 'Нэвтрэх, бүртгүүлэх, кино түрээслэх�
 const LEGAL = {
   terms: ['Үйлчилгээний нөхцөл', [['Бүртгэл', 'Утасны дугаараар нэг алхмаар бүртгүүлнэ. Дугаар бүртгэлгүй бол шинэ бүртгэл автоматаар үүснэ.'], ['Төхөөрөмж', 'Нэг бүртгэлээр 3 хүртэлх төхөөрөмжөөс үзнэ. Бүртгэлээ бусадтай хуваалцахыг хориглоно.'], ['Зохиогчийн эрх', 'Кинонуудыг бичиж авах, хуулбарлах, дахин түгээхийг хориглоно. Видео бүр үзэгчийн бүртгэлийн тэмдэгтэй.']]],
   privacy: ['Нууцлалын бодлого', [['Цуглуулах мэдээлэл', 'Зөвхөн утасны дугаар, худалдан авалтын түүх.'], ['Ашиглалт', 'Нэвтрэх, төлбөр баталгаажуулах, хугацаа дуусахыг сануулахад ашиглана. Гуравдагч этгээдэд худалдахгүй.']]],
-  refund: ['Буцаалт ба төлбөрийн бодлого', [['Төлбөр', 'QPay болон банкны аппаар төлнө. Төлбөр баталгаажмагц эрх шууд нээгдэнэ.'], ['Нэмэлт төлбөр', 'Нэвтрэх, бүртгүүлэх, кино түрээслэхэд 150₮ эсвэл 150 нэгж таны утасны данснаас хасагдана.'], ['Буцаалт', 'Кино тоглохгүй, эрх нээгдэхгүй зэрэг техникийн асуудал гарвал төлснөөс хойш 7 хоногийн дотор хандана уу: буцаан олгох эсвэл эрхийг сэргээнэ. Давхар төлсөн дүнг буцаана.'], ['Багц', 'Автоматаар сунгагдахгүй.'], ['Урьдчилсан захиалга', 'Бүтээгдэж буй киног хямд үнээр урьдчилан захиална. Кино гарсан өдөр автоматаар нээгдэнэ. Тов хугацаандаа гарахгүй бол мөнгийг бүрэн буцаана.']]]
+  refund: ['Буцаалт ба төлбөрийн бодлого', [['Төлбөр', 'QPay болон банкны аппаар төлнө. Төлбөр баталгаажмагц эрх шууд нээгдэнэ.'], ['Нэмэлт төлбөр', 'Нэвтрэх, бүртгүүлэх, кино түрээслэхэд 150₮ эсвэл 150 нэгж таны утасны данснаас хасагдана.'], ['Буцаалт', 'Кино тоглохгүй, эрх нээгдэхгүй зэрэг техникийн асуудал гарвал төлснөөс хойш 7 хоногийн дотор 8500-5050 утас эсвэл shortlymn@gmail.com хаягаар хандана уу: буцаан олгох эсвэл эрхийг сэргээнэ. Давхар төлсөн дүнг буцаана.'], ['Багц', 'Автоматаар сунгагдахгүй.'], ['Урьдчилсан захиалга', 'Бүтээгдэж буй киног хямд үнээр урьдчилан захиална. Кино гарсан өдөр автоматаар нээгдэнэ. Тов хугацаандаа гарахгүй бол мөнгийг бүрэн буцаана.']]]
 };
 const COLORS = [['#0b0d24', '#3A6FCA'], ['#3b1f0e', '#e08a3c'], ['#123b4a', '#9fe3e0'], ['#1a1a1a', '#8a8fb0'], ['#2a1240', '#c07ad8']];
 
@@ -129,6 +129,7 @@ async function pay(kind, id) {
   open(`<h2>Төлбөр төлөх</h2><p>Нэхэмжлэх үүсгэж байна…</p>`);
   const { ok, status, data } = await api('/api/pay/create', { method: 'POST', body: JSON.stringify({ kind, id }) });
   if (status === 401) { pending = kind === 'plan' ? { plan: id } : { id, pre: kind === 'pre' }; return auth(); }
+  if (status === 409) { await loadMe(); return kind === 'plan' ? close() : detail(id); }
   if (!ok) return open(`<h2>Алдаа</h2><p>${esc(data.error || 'Дахин оролдоно уу.')}</p>`);
   track('InitiateCheckout', { value: data.amount, currency: 'MNT' });
   const img = data.qrImage ? (data.qrImage.startsWith('data:') ? data.qrImage : 'data:image/png;base64,' + data.qrImage) : '';
@@ -160,7 +161,7 @@ async function play(id, part) {
   const { ok, status, data } = await api(`/api/play?film=${encodeURIComponent(id)}&part=${part}`);
   if (status === 401) { pending = { id, play: 1, part }; return auth(); }
   if (status === 402) return pay('film', id);
-  if (!ok) return toast(data.error || 'Тоглуулж чадсангүй');
+  if (!ok) return open(`<h2>${esc(f.title)}</h2><p>${esc(data.error || 'Тоглуулж чадсангүй. Дахин оролдоно уу.')}</p><button class="btn pri full" data-close>Ойлголоо</button>`);
   open(`<h2>${esc(f.title)} · ${part}-р хэсэг</h2><div class="player" style="position:relative"><iframe src="${esc(data.url)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe><span class="wm-logo" style="pointer-events:none"><img src="/mark.png" alt="" style="height:18px;vertical-align:-4px;margin-right:6px">shortlykino.mn</span>${data.watermark ? `<span class="wm-user" id="wm">${esc(data.watermark)}</span>` : ''}</div>
   ${part < f.part_count ? `<button class="btn sec full" style="margin-top:14px" data-ep="${esc(id)}:${part + 1}">Дараагийн хэсэг →</button>` : ''}`, true);
   const wm = $('#wm'); if (wm) { const mv = () => { wm.style.top = (10 + Math.random() * 75) + '%'; wm.style.left = (5 + Math.random() * 70) + '%'; }; mv(); timers.push(setInterval(mv, 6000)); }
@@ -175,7 +176,7 @@ document.addEventListener('click', async e => {
   if ('close' in d) { close(); if (t.tagName !== 'A') return; }
   if (d.open) detail(d.open);
   else if (d.ep) { const [i, n] = d.ep.split(':'); play(i, +n); }
-  else if (d.buy) me.user ? pay('film', d.buy) : (pending = { id: d.buy }, auth());
+  else if (d.buy) { const f = films.find(x => x.id === d.buy); me.user ? (f && canWatch(f) ? detail(d.buy) : pay('film', d.buy)) : (pending = { id: d.buy }, auth()); }
   else if (d.pre) me.user ? pay('pre', d.pre) : (pending = { id: d.pre, pre: 1 }, auth());
   else if (d.plan) me.user ? pay('plan', d.plan) : (pending = { plan: d.plan }, auth());
   else if (d.copy) { const u = location.origin + '/t/' + d.copy; navigator.clipboard.writeText(u).then(() => toast('Холбоос хуулагдлаа: ' + u)).catch(() => toast(u)); }

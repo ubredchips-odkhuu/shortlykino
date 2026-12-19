@@ -7,6 +7,8 @@ export default async function handler(req, res) {
   if (!film || film.status !== 'live') return bad(res, 404, 'Кино олдсонгүй');
   const videoId = (film.parts || [])[part - 1];
   if (!videoId) return bad(res, 404, 'Хэсэг олдсонгүй');
+  if (!process.env.BUNNY_LIBRARY_ID || !process.env.BUNNY_TOKEN_KEY || videoId.startsWith('BUNNY_'))
+    return bad(res, 503, 'Кино удахгүй байршина. Түр хүлээнэ үү.');
 
   const user = await currentUser(req);
   const ent = await entitlements(user);
