@@ -43,11 +43,11 @@ nav{display:flex;gap:4px;margin-left:auto}
 nav a{color:#5b6080;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}
 nav a:hover{color:#13104a;background:#f0f1f8}
 #authBtn{min-height:40px;padding:0 16px}
-@media(max-width:700px){header nav{order:3;width:100%;display:flex;gap:18px;overflow-x:auto;font-size:14px;padding-bottom:6px}header .wrap{flex-wrap:wrap;height:auto;padding-block:10px 4px;row-gap:6px}#authBtn{margin-left:auto}}
+@media(max-width:700px){header nav{order:3;width:100%;display:flex;gap:18px;overflow-x:auto;font-size:14px;padding-bottom:6px}header .wrap{flex-wrap:wrap;height:auto;padding-block:10px 4px;row-gap:6px}#authBtn{margin-left:auto}header .logo img{height:38px}header nav a{white-space:nowrap;padding:6px 8px}}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="Shortlykino.mn — Зөвхөн гоё кино"></a>
-  <nav><a href="#films">Кинонууд</a><a href="#plans">Багц</a><a href="#mine">Миний кино</a></nav>
+  <nav><a href="#films">Кинонууд</a><a href="#trailers">Трайлер</a><a href="#plans">Багц</a><a href="#mine">Миний кино</a></nav>
   <button class="btn pri" id="authBtn">Нэвтрэх</button>
 </div></header>
 
@@ -77,6 +77,7 @@ nav a:hover{color:#13104a;background:#f0f1f8}
     <p>Зүүн хязгаарын адуучин хүү, далавчит Жонон хар морь, хайр ба атаа жөтөө. Морин хуур хэрхэн бүтээгдсэн тухай домог.</p>
     <div class="acts">
       <button class="btn pri" data-ep="namjil:1">▶ 1-р хэсгийг үнэгүй үзэх</button>
+      <button class="btn sec" data-trailer="namjil">🎞 Трайлер</button>
       <button class="btn sec" data-buy="namjil">Бүтэн кино · 2,900₮</button>
     </div>
     <a class="up" href="#plans">Эсвэл гишүүн болж бүх киног үзэх →</a>
@@ -107,6 +108,21 @@ nav a:hover{color:#13104a;background:#f0f1f8}
     <div><h2>Кинонууд</h2><p>7 хоног бүрийн баасан гарагт нэг шинэ кино нэмэгдэнэ.</p></div>
   </div>
   <div class="grid" id="grid"></div>
+
+<style>
+.trs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.tr{background:none;border:0;padding:0;text-align:left;color:inherit}
+.tr .th{aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;background:#0b0d24;box-shadow:0 6px 20px rgb(0 0 0/.18)}
+.tr .th img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;filter:brightness(.7);transition:transform .3s}
+.tr:hover .th img{transform:scale(1.04)}
+.tr .pl{position:absolute;inset:0;display:grid;place-items:center}
+.tr .pl b{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-size:24px;padding-left:4px}
+.tr .pl b.off{background:rgb(255 255 255/.25);color:#fff;font-size:13px;width:auto;height:auto;border-radius:8px;padding:6px 12px}
+.tr h3{font-size:15px;margin:12px 0 4px;font-family:Manrope;font-weight:800}
+.tr small{color:var(--mut);font-size:13px}
+</style>
+  <div class="sec-h" id="trailers"><div><h2>Трайлер</h2><p>Кино бүрийн товч танилцуулгыг үнэгүй үзээрэй.</p></div></div>
+  <div class="trs" id="trList"></div>
   
 
 <style>

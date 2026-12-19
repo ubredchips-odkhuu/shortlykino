@@ -17,6 +17,7 @@ create table if not exists films (
   stages jsonb default '[]',           -- [["Кино зохиол",true],...]
   free_parts int not null default 1,   -- үнэгүй хэсгийн тоо
   parts jsonb not null default '[]',   -- Bunny видео ID-ууд, хэсэг бүрээр
+  trailer text, -- YouTube холбоос эсвэл Bunny видео ID
   sort int default 100,
   created_at timestamptz default now()
 );
