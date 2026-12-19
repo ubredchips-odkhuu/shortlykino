@@ -9,7 +9,7 @@ const WTXT = 'Нэвтрэх, бүртгүүлэх, кино түрээслэх�
 const LEGAL = {
   terms: ['Үйлчилгээний нөхцөл', [['Бүртгэл', 'Утасны дугаараар нэг алхмаар бүртгүүлнэ. Дугаар бүртгэлгүй бол шинэ бүртгэл автоматаар үүснэ.'], ['Төхөөрөмж', 'Нэг бүртгэлээр 3 хүртэлх төхөөрөмжөөс үзнэ. Бүртгэлээ бусадтай хуваалцахыг хориглоно.'], ['Зохиогчийн эрх', 'Кинонуудыг бичиж авах, хуулбарлах, дахин түгээхийг хориглоно. Видео бүр үзэгчийн бүртгэлийн тэмдэгтэй.']]],
   privacy: ['Нууцлалын бодлого', [['Цуглуулах мэдээлэл', 'Зөвхөн утасны дугаар, худалдан авалтын түүх.'], ['Ашиглалт', 'Нэвтрэх, төлбөр баталгаажуулах, хугацаа дуусахыг сануулахад ашиглана. Гуравдагч этгээдэд худалдахгүй.']]],
-  refund: ['Буцаалт ба төлбөрийн бодлого', [['Төлбөр', 'QPay болон банкны аппаар төлнө. Төлбөр баталгаажмагц эрх шууд нээгдэнэ.'], ['Нэмэлт төлбөр', 'Нэвтрэх, бүртгүүлэх, кино түрээслэхэд 150₮ эсвэл 150 нэгж таны утасны данснаас хасагдана.'], ['Буцаалт', 'Кино тоглохгүй, эрх нээгдэхгүй зэрэг техникийн асуудал гарвал төлснөөс хойш 7 хоногийн дотор 8500-5050 утас эсвэл shortlymn@gmail.com хаягаар хандана уу: буцаан олгох эсвэл эрхийг сэргээнэ. Давхар төлсөн дүнг буцаана.'], ['Багц', 'Автоматаар сунгагдахгүй.'], ['Урьдчилсан захиалга', 'Бүтээгдэж буй киног хямд үнээр урьдчилан захиална. Кино гарсан өдөр автоматаар нээгдэнэ. Тов хугацаандаа гарахгүй бол мөнгийг бүрэн буцаана.']]]
+  refund: ['Буцаалт ба төлбөрийн бодлого', [['Төлбөр', 'QPay болон банкны аппаар төлнө. Төлбөр баталгаажмагц эрх шууд нээгдэнэ.'], ['Нэмэлт төлбөр', 'Нэвтрэх, бүртгүүлэх, кино түрээслэхэд 150₮ эсвэл 150 нэгж таны утасны данснаас хасагдана.'], ['Буцаалт', 'Кино тоглохгүй, эрх нээгдэхгүй зэрэг техникийн асуудал гарвал төлснөөс хойш 7 хоногийн дотор 8500-5050 утас эсвэл shortlymn@gmail.com хаягаар хандана уу: буцаан олгох эсвэл эрхийг сэргээнэ. Давхар төлсөн дүнг буцаана.'], ['Урьдчилсан захиалга', 'Бүтээгдэж буй киног хямд үнээр урьдчилан захиална. Кино гарсан өдөр автоматаар нээгдэнэ. Тов хугацаандаа гарахгүй бол мөнгийг бүрэн буцаана.']]]
 };
 const COLORS = [['#0b0d24', '#3A6FCA'], ['#3b1f0e', '#e08a3c'], ['#123b4a', '#9fe3e0'], ['#1a1a1a', '#8a8fb0'], ['#2a1240', '#c07ad8']];
 
@@ -49,7 +49,7 @@ function renderGrid() {
   }).join('');
 }
 function renderPlans() {
-  $('#planList').innerHTML = PLANS.map(p => `<div class="plan${p.best ? ' best' : ''}"><h3>${p.t}${p.best ? ' · Хамгийн ашигтай' : ''}</h3><div class="p">${fmt(p.price)} <span>${p.per}</span></div><ul><li>Бүх кино</li><li>Шинэ кинонууд гарсан өдрөө</li><li>Автоматаар сунгагдахгүй</li></ul><button class="btn ${p.best ? 'pri' : 'sec'}" data-plan="${p.id}">${me.user ? 'Багц авах' : 'Нэвтэрч гишүүн болох'}</button></div>`).join('');
+  const pl = $('#planList'); if (!pl) return; pl.innerHTML = PLANS.map(p => `<div class="plan${p.best ? ' best' : ''}"><h3>${p.t}${p.best ? ' · Хамгийн ашигтай' : ''}</h3><div class="p">${fmt(p.price)} <span>${p.per}</span></div><ul><li>Бүх кино</li><li>Шинэ кинонууд гарсан өдрөө</li><li>Автоматаар сунгагдахгүй</li></ul><button class="btn ${p.best ? 'pri' : 'sec'}" data-plan="${p.id}">${me.user ? 'Багц авах' : 'Нэвтэрч гишүүн болох'}</button></div>`).join('');
 }
 function renderMine() {
   const own = films.filter(f => f.status === 'live' && (hasPlan() || me.owned.includes(f.id) || me.pre.includes(f.id)));
@@ -85,12 +85,12 @@ function detail(id) {
   const f = films.find(x => x.id === id); if (!f) return;
   const i = films.indexOf(f);
   if (f.status === 'making') return making(f, i);
-  if (f.status === 'soon') return open(`<div class="det"><div class="poster">${poster(f, i)}</div><div><span class="tag">Удахгүй</span><h2>${esc(f.title)}</h2><p>${esc(f.genre)}</p><p>${f.release_text ? esc(f.release_text) + '-нд' : 'Удахгүй'} нэмэгдэнэ. Гишүүнчлэлтэй бол гарсан өдрөө үзнэ.</p><a class="btn pri full" href="#plans" data-close>Багц харах</a></div></div>`, true);
+  if (f.status === 'soon') return open(`<div class="det"><div class="poster">${poster(f, i)}</div><div><span class="tag">Удахгүй</span><h2>${esc(f.title)}</h2><p>${esc(f.genre)}</p><p>${f.release_text ? esc(f.release_text) + '-нд' : 'Удахгүй'} нэмэгдэнэ. </p></div></div>`, true);
   const ok = canWatch(f);
   track('ViewContent', { content_ids: [id], content_name: f.title, value: f.price, currency: 'MNT' });
   const parts = Array.from({ length: f.part_count || 1 }, (_, k) => { const n = k + 1, o = ok || n <= f.free_parts; return `<li><button data-ep="${esc(id)}:${n}"><span>${n}-р хэсэг</span><span>${o ? (n <= f.free_parts && !ok ? 'Үнэгүй ▶' : '▶ Үзэх') : '🔒'}</span></button></li>`; }).join('');
   open(`<div class="det"><div class="poster">${poster(f, i)}</div><div><span class="tag">${esc(f.genre)}</span><h2>${esc(f.title)}</h2><p>${esc(f.length_text)} · ${f.part_count} хэсэг · Монгол хэлээр</p><p>${esc(f.description)}</p><p style="font-size:14px">${esc(f.credits)}</p>
-  ${ok ? '<p><b style="color:var(--ok)">✓ Та энэ киног үзэх эрхтэй</b></p>' : `<div class="price">${fmt(f.price)}</div><button class="btn pri full" data-buy="${esc(id)}">Бүтэн кино худалдаж авах</button><p style="margin:10px 0 0"><a href="#plans" data-close style="color:var(--blue2);font-weight:700">Эсвэл гишүүн болж бүх киног үзэх →</a></p>`}
+  ${ok ? '<p><b style="color:var(--ok)">✓ Та энэ киног үзэх эрхтэй</b></p>' : `<div class="price">${fmt(f.price)}</div><button class="btn pri full" data-buy="${esc(id)}">Бүтэн кино худалдаж авах</button>`}
   ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(id)}">🎞 Трайлер үзэх</button>` : ''}
   <ul class="eps">${parts}</ul>
   <div class="links"><a class="btn sec" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/t/' + id)}" target="_blank" rel="noopener">Facebook-т хуваалцах</a><button class="btn sec" data-copy="${esc(id)}">Холбоос хуулах</button></div></div></div>`, true);

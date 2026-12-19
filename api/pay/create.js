@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   const itemId = String(req.body?.id || '');
   let amount, description;
 
-  if (kind === 'plan') {
+  if (kind === 'plan' && process.env.PLANS_ENABLED === '1') {
     const p = PLANS[itemId];
     if (!p) return bad(res, 400, 'Багц олдсонгүй');
     amount = p.price; description = `Shortlykino гишүүнчлэл ${p.title}`;
