@@ -70,7 +70,7 @@ async function trailer(id) {
   track('ViewContent', { content_ids: [id], content_name: f.title + ' трайлер' });
   const cta = f.status === 'live' ? (canWatch(f) ? `<button class="btn pri full" data-ep="${esc(id)}:1">▶ Кино үзэх</button>` : `<div class="acts" style="margin-top:14px"><button class="btn pri" data-ep="${esc(id)}:1">▶ 1-р хэсгийг үнэгүй үзэх</button><button class="btn sec" data-buy="${esc(id)}">Бүтэн кино · ${fmt(f.price)}</button></div>`)
     : f.pre_price && !me.pre.includes(id) && !hasPlan() ? `<button class="btn pri full" data-pre="${esc(id)}">Урьдчилан захиалах · ${fmt(f.pre_price)}</button>` : '';
-  open(`<h2>${esc(f.title)} · трайлер</h2><div class="player"><iframe src="${esc(data.url)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe></div><div style="margin-top:14px">${cta}</div>`, true);
+  open(`<h2>${esc(f.title)} · трайлер</h2><div class="player"><iframe src="${esc(data.url)}" title="${esc(f.title)} трайлер" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share;fullscreen" allowfullscreen></iframe></div><div style="margin-top:14px">${cta}</div>`, true);
 }
 function all() { renderGrid(); renderTrailers(); renderPlans(); renderMine(); }
 
