@@ -36,7 +36,7 @@ const canWatch = (f, part = 99) => part <= (f.free_parts || 0) || hasPlan() || m
 const mask = p => p || '';
 
 const poster = (f, i = 0) => f.poster ? `<img src="${esc(f.poster)}" alt="${esc(f.title)} постер" loading="lazy">` :
-  `<svg viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="g${esc(f.id)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COLORS[i % 5][0]}"/><stop offset="1" stop-color="${COLORS[i % 5][1]}"/></linearGradient></defs><rect width="200" height="300" fill="url(#g${esc(f.id)})"/><circle cx="140" cy="90" r="38" fill="#fff" opacity=".18"/><circle cx="140" cy="90" r="20" fill="#fff" opacity=".35"/><path d="M0 230 Q60 205 110 222 T200 212 V300 H0Z" fill="#000" opacity=".35"/><text x="16" y="268" fill="#fff" font-family="Unbounded,sans-serif" font-weight="700" font-size="${f.title.length > 12 ? 13 : 18}">${esc(f.title.length > 18 ? f.title.slice(0, 17) + '…' : f.title)}</text></svg>`;
+  `<svg viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="g${esc(f.id)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COLORS[i % 5][0]}"/><stop offset="1" stop-color="${COLORS[i % 5][1]}"/></linearGradient></defs><rect width="200" height="300" fill="url(#g${esc(f.id)})"/><circle cx="140" cy="90" r="38" fill="#fff" opacity=".18"/><circle cx="140" cy="90" r="20" fill="#fff" opacity=".35"/><path d="M0 230 Q60 205 110 222 T200 212 V300 H0Z" fill="#000" opacity=".35"/><text x="16" y="268" fill="#fff" font-family="Oswald,sans-serif" font-weight="700" font-size="${f.title.length > 12 ? 13 : 18}">${esc(f.title.length > 18 ? f.title.slice(0, 17) + '…' : f.title)}</text></svg>`;
 
 function renderGrid() {
   $('#grid').innerHTML = films.map((f, i) => {
@@ -60,17 +60,17 @@ function renderMine() {
   $('#authBtn').textContent = me.user ? 'Гарах' : 'Нэвтрэх';
 }
 function renderTrailers() {
-  $('#trList').innerHTML = films.map(f => `<button class="tr" data-trailer="${esc(f.id)}"><div class="th">${f.poster ? `<img src="${esc(f.poster)}" alt="" loading="lazy">` : ''}<span class="pl">${f.has_trailer ? '<b>▶</b>' : '<b class="off">Трайлер удахгүй</b>'}</span></div><h3>${esc(f.title)} · трайлер</h3><small>${esc(f.genre)}${f.status === 'making' ? ' · ' + esc(f.release_text || '') + '-нд гарна' : ''}</small></button>`).join('');
+  $('#trList').innerHTML = films.map(f => `<button class="tr" data-trailer="${esc(f.id)}"><div class="th">${f.poster ? `<img src="${esc(f.poster)}" alt="" loading="lazy">` : ''}<span class="pl">${f.has_trailer ? '<b>▶</b>' : '<b class="off">Trailer удахгүй</b>'}</span></div><h3>${esc(f.title)} · trailer</h3><small>${esc(f.genre)}${f.status === 'making' ? ' · ' + esc(f.release_text || '') + '-нд гарна' : ''}</small></button>`).join('');
 }
 async function trailer(id) {
   const f = films.find(x => x.id === id); if (!f) return;
-  if (!f.has_trailer) return toast('«' + f.title + '» киноны трайлер удахгүй нэмэгдэнэ');
+  if (!f.has_trailer) return toast('«' + f.title + '» киноны trailer удахгүй нэмэгдэнэ');
   const { ok, data } = await api('/api/trailer?film=' + encodeURIComponent(id));
-  if (!ok) return toast(data.error || 'Трайлер тоглуулж чадсангүй');
-  track('ViewContent', { content_ids: [id], content_name: f.title + ' трайлер' });
+  if (!ok) return toast(data.error || 'Trailer тоглуулж чадсангүй');
+  track('ViewContent', { content_ids: [id], content_name: f.title + ' trailer' });
   const cta = f.status === 'live' ? (canWatch(f) ? `<button class="btn pri full" data-ep="${esc(id)}:1">▶ Кино үзэх</button>` : `<div class="acts" style="margin-top:14px"><button class="btn pri" data-ep="${esc(id)}:1">▶ 1-р хэсгийг үнэгүй үзэх</button><button class="btn sec" data-buy="${esc(id)}">Бүтэн кино · ${fmt(f.price)}</button></div>`)
     : f.pre_price && !me.pre.includes(id) && !hasPlan() ? `<button class="btn pri full" data-pre="${esc(id)}">Урьдчилан захиалах · ${fmt(f.pre_price)}</button>` : '';
-  open(`<h2>${esc(f.title)} · трайлер</h2><div class="player"><iframe src="${esc(data.url)}" title="${esc(f.title)} трайлер" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share;fullscreen" allowfullscreen></iframe></div><div style="margin-top:14px">${cta}</div>`, true);
+  open(`<h2>${esc(f.title)} · trailer</h2><div class="player"><iframe src="${esc(data.url)}" title="${esc(f.title)} trailer" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share;fullscreen" allowfullscreen></iframe></div><div style="margin-top:14px">${cta}</div>`, true);
 }
 function all() { renderGrid(); renderTrailers(); renderPlans(); renderMine(); }
 
@@ -91,7 +91,7 @@ function detail(id) {
   const parts = Array.from({ length: f.part_count || 1 }, (_, k) => { const n = k + 1, o = ok || n <= f.free_parts; return `<li><button data-ep="${esc(id)}:${n}"><span>${n}-р хэсэг</span><span>${o ? (n <= f.free_parts && !ok ? 'Үнэгүй ▶' : '▶ Үзэх') : '🔒'}</span></button></li>`; }).join('');
   open(`<div class="det"><div class="poster">${poster(f, i)}</div><div><span class="tag">${esc(f.genre)}</span><h2>${esc(f.title)}</h2><p>${esc(f.length_text)} · ${f.part_count} хэсэг · Монгол хэлээр</p><p>${esc(f.description)}</p><p style="font-size:14px">${esc(f.credits)}</p>
   ${ok ? '<p><b style="color:var(--ok)">✓ Та энэ киног үзэх эрхтэй</b></p>' : `<div class="price">${fmt(f.price)}</div><button class="btn pri full" data-buy="${esc(id)}">Бүтэн кино худалдаж авах</button>`}
-  ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(id)}">🎞 Трайлер үзэх</button>` : ''}
+  ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(id)}">🎞 Trailer үзэх</button>` : ''}
   <ul class="eps">${parts}</ul>
   <div class="links"><a class="btn sec" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/t/' + id)}" target="_blank" rel="noopener">Facebook-т хуваалцах</a><button class="btn sec" data-copy="${esc(id)}">Холбоос хуулах</button></div></div></div>`, true);
 }
@@ -101,7 +101,7 @@ function making(f, i) {
   open(`<div class="det"><div class="poster">${poster(f, i)}</div><div><span class="tag">🎬 Бүтээгдэж байна</span><h2>${esc(f.title)}</h2><p>${esc(f.genre)} · <b>${esc(f.release_text || '')}-нд гарна</b></p>
   <div class="prog"><div class="ph"><span>Бүтээлийн явц</span><b>${Number(f.progress) || 0}%</b></div><div class="pbar big"><i style="width:${Number(f.progress) || 0}%"></i></div><ul>${stages.map(([n, o]) => `<li class="${o ? 'dn' : ''}">${o ? '✓' : '○'} ${esc(n)}</li>`).join('')}</ul></div>
   ${done ? '<p><b style="color:var(--ok)">✓ Та урьдчилан захиалсан. Гарсан өдөр автоматаар нээгдэнэ.</b></p>' : pl ? '<p><b style="color:var(--ok)">✓ Гишүүнчлэлтэй тул гарсан өдрөө тусад нь төлөхгүйгээр үзнэ.</b></p>' : f.pre_price ? `<div class="price">${fmt(f.pre_price)} <s style="font-size:16px;color:var(--mut)">${fmt(f.price)}</s></div><button class="btn pri full" data-pre="${esc(f.id)}">Урьдчилан захиалах · ${fmt(f.pre_price)}</button>` : ''}
-  ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(f.id)}">🎞 Трайлер үзэх</button>` : ''}
+  ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(f.id)}">🎞 Trailer үзэх</button>` : ''}
   ${f.pre_price ? `<div class="hint">Урьдчилан захиалсан хүн ${fmt(f.price - f.pre_price)} хямд авна. Тов хугацаандаа гарахгүй бол мөнгийг бүрэн буцаана. Гарсан өдөр автоматаар нээгдэнэ.</div>` : ''}</div></div>`, true);
 }
 

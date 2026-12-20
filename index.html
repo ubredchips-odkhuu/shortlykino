@@ -13,13 +13,14 @@
 <meta property="og:description" content="Монгол домог, гайхалтай түүхийг AI технологиор кино болгон хүргэнэ. 7 хоног бүр нэг шинэ кино.">
 <meta name="description" content="Shortlykino.mn нь Монгол домог, гайхалтай түүхийг AI технологиор кино болгон үзэгчдэд ойлгомжтой хүргэж өв, соёлоо түгээн дэлгэрүүлнэ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f5fa,#0b0d24);--card:light-dark(#fff,#151834);--ink:light-dark(#0f1226,#eceefa);--mut:light-dark(#5b6080,#9aa0c4);--line:light-dark(#e1e3ee,#262a52);--blue:#332B90;--blue2:#00AAFF;--acc:#00AAFF;--accink:#13104a;--ok:#1fae5b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.1;margin:0;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:.01em}
+h1,.sec-h h2{text-transform:uppercase}
 button,input{font:inherit}button{cursor:pointer}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -37,7 +38,7 @@ header .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .logo img{height:50px;width:auto;display:block}
 footer .logo{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block}
 footer .logo img{height:44px}
-.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:18px;color:inherit;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Oswald;font-weight:700;font-size:18px;color:inherit;text-decoration:none}
 .mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--blue) 50%,var(--blue2) 50%);display:grid;place-items:center;color:#fff;font-size:15px}
 nav{display:flex;gap:4px;margin-left:auto}
 nav a{color:#5b6080;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}
@@ -45,9 +46,20 @@ nav a:hover{color:#13104a;background:#f0f1f8}
 #authBtn{min-height:40px;padding:0 16px}
 @media(max-width:700px){header nav{order:3;width:100%;display:flex;gap:18px;overflow-x:auto;font-size:14px;padding-bottom:6px}header .wrap{flex-wrap:wrap;height:auto;padding-block:10px 4px;row-gap:6px}#authBtn{margin-left:auto}header .logo img{height:38px}header nav a{white-space:nowrap;padding:6px 8px}}
 </style>
-<header><div class="wrap">
+<style>
+.ny{background:linear-gradient(90deg,#8b0f1e,#c8102e 50%,#8b0f1e);color:#fff;text-align:center;font:500 14px/1.3 Roboto,Arial,sans-serif;padding:9px 16px;letter-spacing:.02em}
+.ny b{color:#ffd76a;font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.garland{position:absolute;left:0;right:0;bottom:-11px;height:14px;display:flex;justify-content:space-around;pointer-events:none;overflow:hidden}
+.garland i{width:8px;height:11px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:blink 1.6s infinite alternate;animation-delay:var(--d)}
+@keyframes blink{from{opacity:1}to{opacity:.35;box-shadow:none}}
+header{position:sticky}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .wrap{z-index:2}
+</style>
+<div class="ny">❄ <b>Шинэ оны мэнд</b> — 2027 онд долоо хоног бүр шинэ домог кино ❄</div>
+<header><div class="garland" id="garland" aria-hidden="true"></div><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="Shortlykino.mn — Зөвхөн гоё кино"></a>
-  <nav><a href="#films">Кинонууд</a><a href="#trailers">Трайлер</a><a href="#mine">Миний кино</a></nav>
+  <nav><a href="#films">Кинонууд</a><a href="#trailers">Trailer</a><a href="#mine">Миний кино</a></nav>
   <button class="btn pri" id="authBtn">Нэвтрэх</button>
 </div></header>
 
@@ -68,16 +80,16 @@ nav a:hover{color:#13104a;background:#f0f1f8}
 .up{color:#fff;font-weight:700;margin-top:14px;display:inline-block;text-decoration:underline;text-underline-offset:4px}
 </style>
 <section class="hero" id="top">
-  <img class="art" src="hero-bg.jpg" alt="" aria-hidden="true">
+  <img class="art" src="hero-bg.jpg" alt="" aria-hidden="true"><canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap"><div>
-    <span class="tag">Шинэ кино · 7 хоног бүр</span>
+    <span class="tag">🎄 Шинэ жилийн нээлт</span>
     <p class="tl">Нэгэн аялгуу. Нэгэн домог. Үүрдийн хайр.</p>
     <h1>Хөхөө Намжил</h1>
     <div class="meta">Морин хуурын домог · 12 мин 29 сек · 2 хэсэг · Монгол хэлээр, дуу хөгжимтэй<br>Кино зохиол, дууны үг, найруулга: Х.Одхүү</div>
     <p>Зүүн хязгаарын адуучин хүү, далавчит Жонон хар морь, хайр ба атаа жөтөө. Морин хуур хэрхэн бүтээгдсэн тухай домог.</p>
     <div class="acts">
       <button class="btn pri" data-ep="namjil:1">▶ 1-р хэсгийг үнэгүй үзэх</button>
-      <button class="btn sec" data-trailer="namjil">🎞 Трайлер</button>
+      <button class="btn sec" data-trailer="namjil">🎞 Trailer</button>
       <button class="btn sec" data-buy="namjil">Бүтэн кино · 2,900₮</button>
     </div>
   </div><div class="psw"><img class="ps" src="poster.jpg" alt="Хөхөө Намжил киноны постер"></div></div>
@@ -98,7 +110,7 @@ nav a:hover{color:#13104a;background:#f0f1f8}
 .pbar.big{position:static;height:10px;background:var(--line);margin:6px 0 10px}
 .prog{background:var(--bg);border-radius:12px;padding:14px;margin:6px 0 14px}.prog .ph{display:flex;justify-content:space-between;font-weight:700}.prog ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px;color:var(--mut);font-size:14px}.prog li.dn{color:var(--ok);font-weight:700}
 .own{position:absolute;bottom:10px;right:10px;background:var(--ok);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px}
-.card h3{font-size:15px;margin:12px 0 4px;font-family:Manrope;font-weight:800}
+.card h3{font-size:15px;margin:12px 0 4px;font-family:Roboto;font-weight:800}
 .card small{color:var(--mut);font-size:13px}
 .note{color:var(--mut);font-size:13px;margin-top:14px}
 </style>
@@ -117,10 +129,10 @@ nav a:hover{color:#13104a;background:#f0f1f8}
 .tr .pl{position:absolute;inset:0;display:grid;place-items:center}
 .tr .pl b{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-size:24px;padding-left:4px}
 .tr .pl b.off{background:rgb(255 255 255/.25);color:#fff;font-size:13px;width:auto;height:auto;border-radius:8px;padding:6px 12px}
-.tr h3{font-size:15px;margin:12px 0 4px;font-family:Manrope;font-weight:800}
+.tr h3{font-size:15px;margin:12px 0 4px;font-family:Roboto;font-weight:800}
 .tr small{color:var(--mut);font-size:13px}
 </style>
-  <div class="sec-h" id="trailers"><div><h2>Трайлер</h2><p>Кино бүрийн товч танилцуулгыг үнэгүй үзээрэй.</p></div></div>
+  <div class="sec-h" id="trailers"><div><h2>Trailer</h2><p>Кино бүрийн товч танилцуулгыг үнэгүй үзээрэй.</p></div></div>
   <div class="trs" id="trList"></div>
   
 
@@ -128,9 +140,9 @@ nav a:hover{color:#13104a;background:#f0f1f8}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
 .plan{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:6px}
 .plan.best{border-color:var(--blue)}
-.plan h3{font-size:18px;font-family:Manrope;font-weight:800}
-.plan .p{font-family:Unbounded;font-size:32px;margin:6px 0}
-.plan .p span{font-family:Manrope;font-size:15px;color:var(--mut);font-weight:600}
+.plan h3{font-size:18px;font-family:Roboto;font-weight:800}
+.plan .p{font-family:Oswald;font-size:32px;margin:6px 0}
+.plan .p span{font-family:Roboto;font-size:15px;color:var(--mut);font-weight:600}
 .plan ul{margin:6px 0 16px;padding-left:20px;color:var(--mut)}
 .plan .btn{margin-top:auto}
 .pay{color:var(--mut);font-size:14px;margin-top:14px}
@@ -141,8 +153,8 @@ nav a:hover{color:#13104a;background:#f0f1f8}
 <style>
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;margin-bottom:14px;font-family:Unbounded}
-.step h3{font-size:18px;margin-bottom:6px;font-family:Manrope;font-weight:800}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;margin-bottom:14px;font-family:Oswald}
+.step h3{font-size:18px;margin-bottom:6px;font-family:Roboto;font-weight:800}
 .step p{margin:0;color:var(--mut)}
 </style>
   <div class="sec-h" id="how"><h2>Гурван алхмаар үзнэ</h2></div>
@@ -193,10 +205,10 @@ footer h4{color:#fff;margin:0 0 8px;font-size:14px}
 @media(max-width:600px){.det{grid-template-columns:1fr}.det .poster{max-width:180px}}
 .eps{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
 .eps button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-.price{font-family:Unbounded;font-size:26px;margin:4px 0 10px}
+.price{font-family:Oswald;font-size:26px;margin:4px 0 10px}
 .qr{width:220px;height:220px;margin:8px auto 14px;background:#fff;padding:10px;border-radius:12px}
 .qr svg{width:100%;height:100%}
-.amt{text-align:center;font-family:Unbounded;font-size:22px}
+.amt{text-align:center;font-family:Oswald;font-size:22px}
 .bankg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:14px 0}
 .bankg a{min-height:46px;display:grid;place-items:center;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;padding:4px}
 .player{aspect-ratio:16/9;border-radius:14px;background:#000;position:relative;overflow:hidden;color:#fff;display:grid;place-items:center;user-select:none}
@@ -207,7 +219,7 @@ footer h4{color:#fff;margin:0 0 8px;font-size:14px}
 .ok{font-size:48px;text-align:center}
 .links{display:flex;gap:10px;flex-wrap:wrap}
 .links .btn{flex:1}
-.legal h3{font-family:Manrope;font-size:16px;font-weight:800;margin:14px 0 4px}
+.legal h3{font-family:Roboto;font-size:16px;font-weight:800;margin:14px 0 4px}
 .legal ul{margin:0;padding-left:20px;color:var(--mut)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#13104a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;transition:transform .3s;max-width:90vw}
 #toast.on{transform:translateX(-50%)}
@@ -215,6 +227,20 @@ footer h4{color:#fff;margin:0 0 8px;font-size:14px}
 <div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
 
+<script>
+{
+const cols=['#ff4d4d','#ffd76a','#4dd2ff','#7dff8a','#ff8af0'];
+document.getElementById('garland').innerHTML=Array.from({length:40},(_,i)=>`<i style="--c:${cols[i%5]};--d:${(i%7)*.23}s"></i>`).join('');
+const cv=document.getElementById('snow'),x=cv.getContext('2d');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let W,H,f=[];
+  const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;f=Array.from({length:Math.round(W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6}))};
+  const ro=new ResizeObserver(size);ro.observe(cv);size();
+  const step=t=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const p of f){p.y+=p.s;p.x+=Math.sin(t/1500+p.w)*.4;if(p.y>H){p.y=-4;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+}
+</script>
 <script src="/app.js" defer></script>
 </body>
 </html>
