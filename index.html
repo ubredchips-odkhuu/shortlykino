@@ -56,7 +56,7 @@ header{position:sticky}
 .cd{display:inline-flex;gap:6px;margin:0 6px;vertical-align:middle}
 .cd span{background:rgb(0 0 0/.28);border-radius:6px;padding:2px 7px;font:600 15px/1.3 Oswald,sans-serif;min-width:2.4em;display:inline-block}
 .cd small{font:400 11px Roboto,sans-serif;opacity:.85;margin-left:2px}
-.sleigh{position:absolute;top:8%;left:0;width:min(46vw,360px);z-index:1;pointer-events:none;color:#ffe3a3;filter:drop-shadow(0 0 8px rgb(255 200 90/.8));animation:fly 22s linear infinite;opacity:.95}
+.sleigh{position:absolute;top:8%;left:0;width:min(46vw,360px);z-index:1;pointer-events:none;color:#ffe3a3;filter:drop-shadow(0 0 8px rgb(255 200 90/.8));animation:fly 30s linear infinite;opacity:.95}
 @keyframes fly{0%{transform:translate(-110%,40px) rotate(-4deg)}45%{transform:translate(calc(100vw + 10%),-30px) rotate(-8deg)}100%{transform:translate(calc(100vw + 10%),-30px)}}
 @media (prefers-reduced-motion:reduce){.sleigh{display:none}}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -86,7 +86,7 @@ header{position:sticky}
 .up{color:#fff;font-weight:700;margin-top:14px;display:inline-block;text-decoration:underline;text-underline-offset:4px}
 </style>
 <section class="hero" id="top">
-  <img class="art" src="hero-bg.jpg" alt="" aria-hidden="true"><canvas id="snow" aria-hidden="true"></canvas><svg class="sleigh" viewBox="0 0 360 90" aria-hidden="true" fill="currentColor"><g id="rd"><path d="M30 52c6-6 16-8 26-6l8-8 3 2-5 8c4 2 7 5 8 9l6 2-1 4-6-1-3 12h-4l1-11c-4 2-9 2-13 1l-4 10h-4l2-11c-5-2-9-5-11-9l-6 1-1-3z"/><path d="M60 37l-4-10m4 10l6-9m-6 9l-9-4m15-5l3-6m-9 3l-5-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><use href="#rd" x="62"/><path d="M76 56C110 54 140 58 170 62" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M168 46h70c8 0 14 6 14 14v4c0 5-4 9-9 9h-66c-6 0-10-4-12-10z"/><path d="M160 80h96c6 0 10-4 11-9" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M176 73l-3 7m60-7l3 7" stroke="currentColor" stroke-width="3"/><circle cx="212" cy="30" r="9"/><path d="M200 46c0-10 6-16 12-16s13 6 13 16z"/><path d="M204 24l8-14 12 10-4 3z"/><circle cx="225" cy="19" r="3.5"/><path d="M232 46c-2-14 8-22 20-20 4 1 8 4 10 8-8-2-16 2-18 12z"/><circle cx="28" cy="30" r="1.6"/><circle cx="16" cy="44" r="1.2"/><circle cx="8" cy="22" r="1.4"/></svg>
+  <img class="art" src="hero-bg.jpg" alt="" aria-hidden="true"><canvas id="snow" aria-hidden="true"></canvas><svg class="sleigh" viewBox="0 0 360 90" aria-hidden="true" fill="currentColor"><g transform="translate(360 0) scale(-1 1)"><g id="rd"><path d="M30 52c6-6 16-8 26-6l8-8 3 2-5 8c4 2 7 5 8 9l6 2-1 4-6-1-3 12h-4l1-11c-4 2-9 2-13 1l-4 10h-4l2-11c-5-2-9-5-11-9l-6 1-1-3z"/><path d="M60 37l-4-10m4 10l6-9m-6 9l-9-4m15-5l3-6m-9 3l-5-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><use href="#rd" x="62"/><path d="M76 56C110 54 140 58 170 62" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M168 46h70c8 0 14 6 14 14v4c0 5-4 9-9 9h-66c-6 0-10-4-12-10z"/><path d="M160 80h96c6 0 10-4 11-9" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M176 73l-3 7m60-7l3 7" stroke="currentColor" stroke-width="3"/><circle cx="212" cy="30" r="9"/><path d="M200 46c0-10 6-16 12-16s13 6 13 16z"/><path d="M204 24l8-14 12 10-4 3z"/><circle cx="225" cy="19" r="3.5"/><path d="M232 46c-2-14 8-22 20-20 4 1 8 4 10 8-8-2-16 2-18 12z"/><circle cx="28" cy="30" r="1.6"/><circle cx="16" cy="44" r="1.2"/><circle cx="8" cy="22" r="1.4"/></g></svg>
   <div class="wrap"><div>
     <span class="tag">🎄 Шинэ жилийн нээлт</span>
     <p class="tl">Нэгэн аялгуу. Нэгэн домог. Үүрдийн хайр.</p>
@@ -99,6 +99,75 @@ header{position:sticky}
       <button class="btn sec" data-buy="namjil">Бүтэн кино · 2,900₮</button>
     </div>
   </div><div class="psw"><img class="ps" src="poster.jpg" alt="Хөхөө Намжил киноны постер"></div></div>
+</section>
+
+<style>
+.winter{position:relative;background:linear-gradient(#0b0d24,#1b2350 55%,#24306a);color:#fff;overflow:hidden;padding:28px 0 0}
+.winter .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:20px;position:relative;z-index:1}
+.winter h2{font-size:clamp(24px,4vw,40px);text-transform:uppercase;color:#ffd76a;text-shadow:0 0 18px rgb(255 200 90/.45)}
+.winter p{margin:8px auto 0;color:#cdd6ff;max-width:46ch}
+.winter .txt{align-self:center;padding-bottom:30px;text-align:center}
+.winter .ch{display:block;height:auto}
+.ded{width:clamp(110px,16vw,170px)}.elf{width:clamp(70px,10vw,108px)}.tree{width:clamp(80px,11vw,120px)}
+.drift{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;display:block}
+.bob{animation:bob 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+.twk{animation:twk 1.4s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.25}}
+@media(max-width:640px){.winter .wrap{grid-template-columns:auto auto;justify-content:center}.winter .txt{grid-column:1/-1;order:-1;padding-bottom:0}.tree{display:none}}
+</style>
+<section class="winter" aria-label="Шинэ оны мэнд">
+  <div class="wrap">
+    <div style="display:flex;align-items:end;gap:6px">
+      <svg class="ch ded bob" viewBox="0 0 140 200" role="img" aria-label="Өвлийн өвгөн">
+        <defs><linearGradient id="cot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6fd6"/><stop offset="1" stop-color="#173f99"/></linearGradient></defs>
+        <line x1="116" y1="34" x2="116" y2="196" stroke="#d9b45a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M116 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd76a" class="twk"/>
+        <path d="M38 80Q70 66 102 80L116 192H24z" fill="url(#cot)"/>
+        <path d="M24 186h92v10H24z" fill="#fff" rx="5"/><rect x="22" y="182" width="96" height="12" rx="6" fill="#f4f7ff"/>
+        <rect x="64" y="82" width="12" height="104" fill="#f4f7ff"/>
+        <rect x="40" y="120" width="60" height="9" rx="2" fill="#ffd76a"/><rect x="66" y="119" width="8" height="11" rx="1" fill="#c99a2e"/>
+        <path d="M38 82Q26 110 30 140l12-2q-2-26 8-48z" fill="#1f52b8"/><path d="M102 82q12 22 10 48l-10 2q-2-22-10-42z" fill="#1f52b8"/>
+        <circle cx="36" cy="142" r="7" fill="#f3c9a6"/><circle cx="110" cy="128" r="7" fill="#f3c9a6"/>
+        <path d="M44 194h20v6H40zM76 194h20l4 6H76z" fill="#2a1c14"/>
+        <path d="M44 40q26-34 52 0v10H44z" fill="#1f52b8"/><rect x="40" y="44" width="60" height="11" rx="5.5" fill="#f4f7ff"/>
+        <circle cx="70" cy="62" r="16" fill="#f3c9a6"/>
+        <path d="M52 64q-2 30 18 44 20-14 18-44-4 10-18 10t-18-10z" fill="#fff"/>
+        <path d="M58 70q12-6 24 0-12 6-24 0z" fill="#e9eef8"/>
+        <circle cx="64" cy="58" r="2" fill="#2a2a3a"/><circle cx="76" cy="58" r="2" fill="#2a2a3a"/>
+        <circle cx="59" cy="65" r="3.5" fill="#f19a9a" opacity=".7"/><circle cx="81" cy="65" r="3.5" fill="#f19a9a" opacity=".7"/>
+        <circle cx="70" cy="64" r="3" fill="#e8a98a"/>
+        <path d="M59 53q5-3 9 0M72 53q5-3 9 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <svg class="ch elf bob" style="animation-delay:-1.2s" viewBox="0 0 90 130" role="img" aria-label="Элф">
+        <path d="M30 40Q44 -6 70 6q-14 4-20 34z" fill="#1f8a4c"/><circle cx="70" cy="6" r="5" fill="#ffd76a" class="twk"/>
+        <rect x="26" y="36" width="34" height="8" rx="4" fill="#d62839"/>
+        <path d="M24 56l-8-6 8 2zM62 56l8-6-8 2z" fill="#f3c9a6"/><path d="M24 52l-10-8 11 4zM62 52l10-8-11 4z" fill="#f3c9a6"/>
+        <circle cx="43" cy="56" r="14" fill="#f3c9a6"/>
+        <circle cx="38" cy="54" r="1.8" fill="#2a2a3a"/><circle cx="48" cy="54" r="1.8" fill="#2a2a3a"/>
+        <path d="M38 61q5 4 10 0" stroke="#a5532f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="34" cy="59" r="2.5" fill="#f19a9a" opacity=".7"/><circle cx="52" cy="59" r="2.5" fill="#f19a9a" opacity=".7"/>
+        <path d="M24 72h38l8 34H16z" fill="#1f8a4c"/><path d="M24 72l19 10 19-10z" fill="#d62839"/>
+        <path d="M16 104q27 8 54 0v4q-27 8-54 0z" fill="#d62839"/>
+        <rect x="26" y="110" width="9" height="14" fill="#d62839"/><rect x="51" y="110" width="9" height="14" fill="#1f8a4c"/>
+        <path d="M22 122h16q4 0 0 6H20zM48 122h16q6 6-2 6H48z" fill="#5a3a1f"/>
+        <rect x="48" y="80" width="34" height="28" rx="3" fill="#d62839"/><rect x="62" y="80" width="6" height="28" fill="#ffd76a"/><rect x="48" y="91" width="34" height="6" fill="#ffd76a"/>
+        <path d="M65 80q-10-12-2-12 4 0 2 12 8-12 12-8 2 6-12 8" fill="none" stroke="#ffd76a" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="txt"><h2>Шинэ оны мэнд хүргэе!</h2><p>Өвлийн урт оройг монгол домгийн дулаан түүхтэй өнгөрүүлээрэй.</p></div>
+    <svg class="ch tree" viewBox="0 0 120 170" aria-hidden="true">
+      <path d="M60 6l18 34H66l24 34H72l28 40H20l28-40H30l24-34H42z" fill="#1f7a46"/>
+      <path d="M60 6l18 34H66l24 34H72l28 40H60z" fill="#176a3b"/>
+      <rect x="52" y="114" width="16" height="20" fill="#6b4423"/>
+      <path d="M60 0l3 7 8 .5-6 5 2 8-7-4-7 4 2-8-6-5 8-.5z" fill="#ffd76a" class="twk"/>
+      <g class="twk"><circle cx="50" cy="44" r="4" fill="#ff4d4d"/><circle cx="72" cy="66" r="4" fill="#4dd2ff"/><circle cx="44" cy="90" r="4" fill="#ffd76a"/><circle cx="80" cy="104" r="4" fill="#ff8af0"/></g>
+      <g class="twk" style="animation-delay:-.7s"><circle cx="66" cy="38" r="3.5" fill="#ffd76a"/><circle cx="48" cy="70" r="3.5" fill="#7dff8a"/><circle cx="66" cy="96" r="3.5" fill="#ff4d4d"/><circle cx="34" cy="108" r="3.5" fill="#4dd2ff"/></g>
+      <rect x="18" y="138" width="26" height="22" rx="2" fill="#d62839"/><rect x="29" y="138" width="4" height="22" fill="#ffd76a"/>
+      <rect x="74" y="142" width="30" height="18" rx="2" fill="#2f6fd6"/><rect x="87" y="142" width="4" height="18" fill="#fff"/>
+    </svg>
+  </div>
+  <svg class="drift" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q120 8 260 26T520 22T800 30T1060 18T1200 28V60H0z" fill="#f4f7ff"/><path d="M0 46Q160 30 330 42T680 40T1000 44T1200 40V60H0z" fill="#fff"/></svg>
 </section>
 
 <style>
@@ -243,10 +312,15 @@ const s=Math.floor(d/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Ma
 cd.innerHTML=`<span>${D}<small>өдөр</small></span><span>${p2(H)}<small>цаг</small></span><span>${p2(M)}<small>мин</small></span><span>${p2(S)}<small>сек</small></span>`;setTimeout(tick,1000-Date.now()%1000)};tick();
 const cv=document.getElementById('snow'),x=cv.getContext('2d');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  let W,H,f=[];
-  const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;f=Array.from({length:Math.round(W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6}))};
+  let W,H,f=[],dpr=Math.min(devicePixelRatio||1,2);
+  const mk=big=>({x:Math.random()*W,y:Math.random()*H,big,r:big?7+Math.random()*9:1+Math.random()*2.2,s:big?.18+Math.random()*.32:.12+Math.random()*.35,w:Math.random()*6,a:Math.random()*6,va:(Math.random()-.5)*.006,o:big?.55+Math.random()*.4:.5+Math.random()*.4});
+  const size=()=>{W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);f=[...Array.from({length:Math.round(W/22)},()=>mk(0)),...Array.from({length:Math.max(6,Math.round(W/95))},()=>mk(1))]};
+  const flake=(r)=>{x.beginPath();for(let i=0;i<6;i++){x.moveTo(0,0);x.lineTo(0,-r);x.moveTo(0,-r*.55);x.lineTo(-r*.28,-r*.8);x.moveTo(0,-r*.55);x.lineTo(r*.28,-r*.8);x.moveTo(0,-r*.3);x.lineTo(-r*.18,-r*.45);x.moveTo(0,-r*.3);x.lineTo(r*.18,-r*.45);x.rotate(Math.PI/3)}x.stroke();x.beginPath();x.arc(0,0,r*.12,0,7);x.fill()};
   const ro=new ResizeObserver(size);ro.observe(cv);size();
-  const step=t=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const p of f){p.y+=p.s;p.x+=Math.sin(t/1500+p.w)*.4;if(p.y>H){p.y=-4;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(step)};
+  const step=t=>{x.clearRect(0,0,W,H);x.strokeStyle='#fff';x.fillStyle='#fff';x.lineCap='round';
+    for(const p of f){p.y+=p.s;p.x+=Math.sin(t/2600+p.w)*(p.big?.25:.18);p.a+=p.va;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+      x.globalAlpha=p.o;if(p.big){x.save();x.translate(p.x,p.y);x.rotate(p.a);x.lineWidth=Math.max(1,p.r/9);x.shadowColor='rgba(180,220,255,.9)';x.shadowBlur=6;flake(p.r);x.restore()}else{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}
+    x.globalAlpha=1;requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
 }
