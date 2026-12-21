@@ -28,6 +28,15 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .pri{background:var(--acc);color:var(--accink)}.sec{background:transparent;color:inherit;border:1.5px solid currentColor}
 :focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.authw{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lnote{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.buynote{margin:14px 0 0;font-size:14px;color:#d7dcf5;max-width:56ch}
+.buynote b{color:#fff}
+.terms{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.terms>b{display:block;margin-bottom:6px}
+.terms ul{margin:0;padding-left:18px}.terms li{margin:3px 0}
+.smsbox{background:#fff4d6;color:#4a3500;border:1px solid #f0c75e;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14px}
+.smsbox b{font-size:15px}
 </style>
 </head>
 <body>
@@ -66,7 +75,7 @@ header{position:sticky}
 <header><div class="garland" id="garland" aria-hidden="true"></div><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="Shortlykino.mn — Зөвхөн гоё кино"></a>
   <nav><a href="#films">Кинонууд</a><a href="#trailers">Trailer</a><a href="#mine">Миний кино</a></nav>
-  <button class="btn pri" id="authBtn">Нэвтрэх</button>
+  <div class="authw"><button class="btn pri" id="authBtn">Нэвтрэх</button><small class="lnote" id="lnote">Нэвтрэхэд SMS 150₮</small></div>
 </div></header>
 
 <style>
@@ -98,6 +107,7 @@ header{position:sticky}
       <button class="btn sec" data-trailer="namjil">🎞 Trailer</button>
       <button class="btn sec" data-buy="namjil">Бүтэн кино · 2,900₮</button>
     </div>
+    <p class="buynote">💳 Бүтэн кино 2,900₮ — <b>нэг удаа төлнө</b>, сар бүрийн төлбөргүй. Худалдаж авсан кино «Миний кино» хэсэгт хадгалагдаж, хүссэн үедээ дахин үзнэ.</p>
   </div><div class="psw"><img class="ps" src="poster.jpg" alt="Хөхөө Намжил киноны постер"></div></div>
 </section>
 

@@ -9,7 +9,7 @@ const WTXT = 'Нэвтэрч ороход тусгай дугаарын месс
 const LEGAL = {
   terms: ['Үйлчилгээний нөхцөл', [['Бүртгэл', 'Утасны дугаараар нэг алхмаар бүртгүүлнэ. Дугаар бүртгэлгүй бол шинэ бүртгэл автоматаар үүснэ.'], ['Төхөөрөмж', 'Нэг бүртгэлээр 3 хүртэлх төхөөрөмжөөс үзнэ. Бүртгэлээ бусадтай хуваалцахыг хориглоно.'], ['Зохиогчийн эрх', 'Кинонуудыг бичиж авах, хуулбарлах, дахин түгээхийг хориглоно. Видео бүр үзэгчийн бүртгэлийн тэмдэгтэй.']]],
   privacy: ['Нууцлалын бодлого', [['Цуглуулах мэдээлэл', 'Зөвхөн утасны дугаар, худалдан авалтын түүх.'], ['Ашиглалт', 'Нэвтрэх, төлбөр баталгаажуулах, хугацаа дуусахыг сануулахад ашиглана. Гуравдагч этгээдэд худалдахгүй.']]],
-  refund: ['Буцаалт ба төлбөрийн бодлого', [['Төлбөр', 'QPay болон банкны аппаар төлнө. Төлбөр баталгаажмагц эрх шууд нээгдэнэ.'], ['Нэмэлт төлбөр', 'Нэвтэрч ороход тусгай дугаарын мессежийн төлбөрт 150₮ эсвэл 150 нэгж таны утасны данснаас хасагдана.'], ['Буцаалт', 'Кино тоглохгүй, эрх нээгдэхгүй зэрэг техникийн асуудал гарвал төлснөөс хойш 7 хоногийн дотор 8500-5050 утас эсвэл shortlymn@gmail.com хаягаар хандана уу: буцаан олгох эсвэл эрхийг сэргээнэ. Давхар төлсөн дүнг буцаана.'], ['Урьдчилсан захиалга', 'Бүтээгдэж буй киног хямд үнээр урьдчилан захиална. Кино гарсан өдөр автоматаар нээгдэнэ. Тов хугацаандаа гарахгүй бол мөнгийг бүрэн буцаана.']]]
+  refund: ['Буцаалт ба төлбөрийн бодлого', [['Төлбөр', 'QPay болон банкны аппаар төлнө. Төлбөр баталгаажмагц эрх шууд нээгдэнэ.'], ['Нэвтрэх SMS', 'Утасны дугаараа баталгаажуулахдаа тусгай дугаарт 1 SMS илгээнэ. Үүний 150₮ эсвэл 150 нэгжийг таны үүрэн оператор утасны данс/тооцооноос суутгана. Нэвтэрсэн төхөөрөмж 90 хоног нэвтэрсэн хэвээр байна.'], ['Кино худалдан авалт', 'Кино бүрийг нэг удаа төлж авна, сар бүрийн төлбөргүй. Худалдаж авсан кино «Миний кино» хэсэгт хадгалагдаж, хүссэн үедээ дахин үзнэ.'], ['Буцаалт', 'Кино тоглохгүй, эрх нээгдэхгүй зэрэг техникийн асуудал гарвал төлснөөс хойш 7 хоногийн дотор 8500-5050 утас эсвэл shortlymn@gmail.com хаягаар хандана уу: буцаан олгох эсвэл эрхийг сэргээнэ. Давхар төлсөн дүнг буцаана.'], ['Урьдчилсан захиалга', 'Бүтээгдэж буй киног гарсны дараах үнээс хямд урьдчилан захиална. Төлбөрийг захиалах үед нэг удаа авна. Кино гарсан өдөр «Миний кино» хэсэгт автоматаар нээгдэнэ. Тов хугацаандаа гарахгүй бол хүсэлтээр төлбөрийг бүрэн буцаана.']]]
 };
 const COLORS = [['#0b0d24', '#3A6FCA'], ['#3b1f0e', '#e08a3c'], ['#123b4a', '#9fe3e0'], ['#1a1a1a', '#8a8fb0'], ['#2a1240', '#c07ad8']];
 
@@ -57,7 +57,7 @@ function renderMine() {
   const plan = hasPlan() ? `<p>Гишүүнчлэл: ${new Date(me.planUntil).toLocaleDateString('mn-MN')} хүртэл</p>` : '';
   $('#mineBox').innerHTML = !me.user ? `<p>Худалдаж авсан кинонуудаа харахын тулд утасны дугаараараа нэвтэрнэ үү.</p><button class="btn pri" data-auth>Нэвтрэх</button>` :
     `<p>${esc(me.user.phone)} дугаартай бүртгэл</p>${plan}${pres}` + (own.length ? `<div class="grid">${own.map((f, i) => `<button class="card" data-open="${esc(f.id)}"><div class="poster">${poster(f, i)}</div><h3>${esc(f.title)}</h3><small>${f.part_count} хэсэг</small></button>`).join('')}</div>` : `<p>Та одоогоор кино худалдаж аваагүй байна.</p><a class="btn pri" href="#films">Кино сонгох</a>`);
-  $('#authBtn').textContent = me.user ? 'Гарах' : 'Нэвтрэх';
+  $('#authBtn').textContent = me.user ? 'Гарах' : 'Нэвтрэх'; const ln = $('#lnote'); if (ln) ln.hidden = !!me.user;
 }
 function renderTrailers() {
   $('#trList').innerHTML = films.map(f => `<button class="tr" data-trailer="${esc(f.id)}"><div class="th">${f.poster ? `<img src="${esc(f.poster)}" alt="" loading="lazy">` : ''}<span class="pl">${f.has_trailer ? '<b>▶</b>' : '<b class="off">Trailer удахгүй</b>'}</span></div><h3>${esc(f.title)} · trailer</h3><small>${esc(f.genre)}${f.status === 'making' ? ' · ' + esc(f.release_text || '') + '-нд гарна' : ''}</small></button>`).join('');
@@ -79,7 +79,7 @@ function stopTimers() { timers.forEach(clearInterval); timers = []; }
 function open(html, wide) { stopTimers(); dlg.className = 'dlg' + (wide ? ' wide' : ''); dlg.innerHTML = '<button class="x" aria-label="Хаах" data-close>×</button>' + html; ov.classList.add('on'); const i = dlg.querySelector('input'); i && i.focus(); }
 function close() { stopTimers(); ov.classList.remove('on'); dlg.innerHTML = ''; }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2800); }
-const warn = `<div class="warn">⚠ Анхааруулга: ${WTXT}</div>`;
+const warn = `<div class="smsbox"><b>📱 Нэвтрэхэд 150₮ төлбөртэй</b><br>Та тусгай дугаарт 1 SMS илгээж дугаараа баталгаажуулна. Үүний төлбөр <b>150₮ (эсвэл 150 нэгж)</b>-ийг <b>таны үүрэн оператор</b> утасны данс/тооцооноос суутгана. Нэг удаа нэвтэрсний дараа тухайн төхөөрөмж <b>90 хоног</b> нэвтэрсэн хэвээр байх тул дахин төлөхгүй.</div>`;
 
 function detail(id) {
   const f = films.find(x => x.id === id); if (!f) return;
@@ -90,7 +90,7 @@ function detail(id) {
   track('ViewContent', { content_ids: [id], content_name: f.title, value: f.price, currency: 'MNT' });
   const parts = Array.from({ length: f.part_count || 1 }, (_, k) => { const n = k + 1, o = ok || n <= f.free_parts; return `<li><button data-ep="${esc(id)}:${n}"><span>${n}-р хэсэг</span><span>${o ? (n <= f.free_parts && !ok ? 'Үнэгүй ▶' : '▶ Үзэх') : '🔒'}</span></button></li>`; }).join('');
   open(`<div class="det"><div class="poster">${poster(f, i)}</div><div><span class="tag">${esc(f.genre)}</span><h2>${esc(f.title)}</h2><p>${esc(f.length_text)} · ${f.part_count} хэсэг · Монгол хэлээр</p><p>${esc(f.description)}</p><p style="font-size:14px">${esc(f.credits)}</p>
-  ${ok ? '<p><b style="color:var(--ok)">✓ Та энэ киног үзэх эрхтэй</b></p>' : `<div class="price">${fmt(f.price)}</div><button class="btn pri full" data-buy="${esc(id)}">Бүтэн кино худалдаж авах</button>`}
+  ${ok ? '<p><b style="color:var(--ok)">✓ Та энэ киног үзэх эрхтэй</b></p>' : `<div class="price">${fmt(f.price)}</div><button class="btn pri full" data-buy="${esc(id)}">Бүтэн кино худалдаж авах</button><div class="terms"><b>Юу авах вэ?</b><ul><li><b>Нэг удаа</b> төлнө, сар бүрийн төлбөргүй.</li><li>Бүх ${f.part_count || 1} хэсгийг үзнэ.</li><li>Кино «Миний кино» хэсэгт хадгалагдаж, хүссэн үедээ <b>дахин үзнэ</b>.</li><li>Нэг бүртгэлээр 3 хүртэлх төхөөрөмжөөс үзнэ.</li></ul></div>`}
   ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(id)}">🎞 Trailer үзэх</button>` : ''}
   <ul class="eps">${parts}</ul>
   <div class="links"><a class="btn sec" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/t/' + id)}" target="_blank" rel="noopener">Facebook-т хуваалцах</a><button class="btn sec" data-copy="${esc(id)}">Холбоос хуулах</button></div></div></div>`, true);
@@ -102,7 +102,7 @@ function making(f, i) {
   <div class="prog"><div class="ph"><span>Бүтээлийн явц</span><b>${Number(f.progress) || 0}%</b></div><div class="pbar big"><i style="width:${Number(f.progress) || 0}%"></i></div><ul>${stages.map(([n, o]) => `<li class="${o ? 'dn' : ''}">${o ? '✓' : '○'} ${esc(n)}</li>`).join('')}</ul></div>
   ${done ? '<p><b style="color:var(--ok)">✓ Та урьдчилан захиалсан. Гарсан өдөр автоматаар нээгдэнэ.</b></p>' : pl ? '<p><b style="color:var(--ok)">✓ Гишүүнчлэлтэй тул гарсан өдрөө тусад нь төлөхгүйгээр үзнэ.</b></p>' : f.pre_price ? `<div class="price">${fmt(f.pre_price)} <s style="font-size:16px;color:var(--mut)">${fmt(f.price)}</s></div><button class="btn pri full" data-pre="${esc(f.id)}">Урьдчилан захиалах · ${fmt(f.pre_price)}</button>` : ''}
   ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(f.id)}">🎞 Trailer үзэх</button>` : ''}
-  ${f.pre_price ? `<div class="hint">Урьдчилан захиалсан хүн ${fmt(f.price - f.pre_price)} хямд авна. Тов хугацаандаа гарахгүй бол мөнгийг бүрэн буцаана. Гарсан өдөр автоматаар нээгдэнэ.</div>` : ''}</div></div>`, true);
+  ${f.pre_price ? `<div class="terms"><b>Урьдчилсан захиалга гэж юу вэ?</b><ul><li><b>Юу авах:</b> гарсны дараах үнэ ${fmt(f.price)} байх бүтэн киног ${fmt(f.pre_price)}-өөр (${fmt(f.price - f.pre_price)} хямд) авна.</li><li><b>Төлбөр хэзээ:</b> захиалах үед нэг удаа төлнө. Дараа нь дахин төлбөр авахгүй.</li><li><b>Хэзээ үзэх:</b> кино ${esc(f.release_text || '')}-нд гармагц таны «Миний кино» хэсэгт автоматаар нээгдэнэ.</li><li><b>Гарахгүй бол:</b> кино тов хугацаандаа гарахгүй бол та хүсвэл ${fmt(f.pre_price)}-ийг бүрэн буцааж авна. 8500-5050 эсвэл shortlymn@gmail.com-оор хандана уу.</li></ul></div>` : ''}</div></div>`, true);
 }
 
 // Нэвтрэх: хэрэглэгч кодыг Verify.mn-ийн дугаар руу SMS-ээр илгээнэ
@@ -118,7 +118,7 @@ async function startAuth(phone) {
   open(`<h2>SMS илгээж баталгаажуулна уу</h2><p>${esc(data.displayInstruction || '')}</p>
   <div class="amt" style="margin:10px 0">${esc(data.text || '')} → ${esc(data.shortcode || '')}</div>
   ${mobile && data.smsUri ? `<a class="btn pri full" href="${esc(data.smsUri)}">SMS илгээх</a>` : ''}
-  ${warn}<p id="aw" style="text-align:center;margin-top:14px">⏳ Таны SMS-ийг хүлээж байна…</p>
+  <p class="note" style="text-align:center">SMS-ийн 150₮-ийг таны үүрэн оператор суутгана.</p><p id="aw" style="text-align:center;margin-top:14px">⏳ Таны SMS-ийг хүлээж байна…</p>
   <div class="hint">SMS илгээсний дараа энэ хуудас автоматаар нэвтэрнэ. Энэ төхөөрөмж 90 хоног нэвтэрсэн хэвээр байна. Код 5 минут хүчинтэй.</div>`);
   const t0 = Date.now();
   timers.push(setInterval(async () => {
@@ -149,7 +149,7 @@ async function pay(kind, id) {
   track('InitiateCheckout', { value: data.amount, currency: 'MNT' });
   const img = data.qrImage ? (data.qrImage.startsWith('data:') ? data.qrImage : 'data:image/png;base64,' + data.qrImage) : '';
   const banks = (data.urls || []).map(u => `<a href="${esc(u.link)}">${u.logo ? `<img src="${esc(u.logo)}" alt="" style="width:28px;height:28px;border-radius:6px">` : ''}<span>${esc(u.name)}</span></a>`).join('');
-  open(`<h2>Төлбөр төлөх</h2><p>${esc(data.description)}</p><div class="amt">${fmt(data.amount)}</div>${warn}
+  open(`<h2>Төлбөр төлөх</h2><p>${esc(data.description)}</p><div class="amt">${fmt(data.amount)}</div>${kind === 'film' ? '<p class="note" style="text-align:center">Нэг удаа төлнө. Кино «Миний кино» хэсэгт хадгалагдаж, хүссэн үедээ дахин үзнэ.</p>' : kind === 'pre' ? '<p class="note" style="text-align:center">Төлбөрийг одоо нэг удаа авна. Кино гарсан өдөр автоматаар нээгдэнэ.</p>' : ''}
   ${img ? `<div class="qr"><img src="${img}" alt="QPay QR код" style="width:100%;height:100%"></div>` : ''}<p style="text-align:center">QR кодыг QPay эсвэл банкныхаа аппаар уншуулна уу</p>
   ${banks ? `<p><b>Утсаар үзэж байгаа бол банкныхаа аппыг сонгоно уу:</b></p><div class="bankg">${banks}</div>` : ''}
   <button class="btn pri full" id="chk">Төлбөр шалгах</button><p id="pw" class="note" style="text-align:center">Төлбөр орохыг автоматаар шалгаж байна…</p>`);
