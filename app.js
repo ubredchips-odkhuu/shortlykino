@@ -81,8 +81,8 @@ function renderVotes() {
   $('#vtot').textContent = V.total ? `Нийт ${V.total} санал` : 'Анхны саналыг та өгөөрэй!';
   box.innerHTML = V.options.map((o, i) => {
     const my = V.mine === o.id, pct = V.total ? Math.round(o.count / V.total * 100) : 0;
-    const who = o.voters.length ? `<div class="who">${o.voters.map(v => `<span>${esc(v)}</span>`).join('')}${o.count > o.voters.length ? `<span>+${o.count - o.voters.length}</span>` : ''} санал өгсөн</div>` : '';
-    return `<div class="vo${my ? ' my' : ''}"><i class="fill" style="width:${Math.round(o.count / max * 100)}%"></i><span class="rk${i < 3 && o.count ? ' g' : ''}">${i + 1}</span><div><b>${esc(o.title)}</b>${o.note ? `<span class="nt">${esc(o.note)}</span>` : o.user ? '<span class="nt">Үзэгчийн санал</span>' : ''}${who}</div><div class="r"><span class="c">${o.count}<small>санал · ${pct}%</small></span><button class="vb${my ? ' on' : ''}" data-vote="${o.id}">${my ? '✓ Таны санал' : 'Санал өгөх'}</button></div></div>`;
+    const who = o.count ? `<div class="who">${o.voters.map(v => `<span>${esc(v)}</span>`).join('')}${o.count > o.voters.length ? `<span>${o.voters.length ? '+' : ''}${o.count - o.voters.length}${o.voters.length ? '' : ' хүн'}</span>` : ''} санал өгсөн</div>` : '';
+    return `<div class="vo${my ? ' my' : ''}"><i class="fill" style="width:${Math.round(o.count / max * 100)}%"></i><span class="rk${i < 3 && o.count ? ' g' : ''}">${i + 1}</span><div><b>${esc(o.title)}</b>${o.note ? `<span class="nt">${esc(o.note)}</span>` : o.user ? `<span class="nt">Үзэгчийн санал${o.by ? ' · ' + esc(o.by) + ' санал болгосон' : ''}</span>` : ''}${who}</div><div class="r"><span class="c">${o.count}<small>санал · ${pct}%</small></span><button class="vb${my ? ' on' : ''}" data-vote="${o.id}">${my ? '✓ Таны санал' : 'Санал өгөх'}</button></div></div>`;
   }).join('');
 }
 async function sendVote(body) {
