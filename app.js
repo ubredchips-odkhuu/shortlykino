@@ -79,7 +79,7 @@ function stopTimers() { timers.forEach(clearInterval); timers = []; }
 function open(html, wide) { stopTimers(); dlg.className = 'dlg' + (wide ? ' wide' : ''); dlg.innerHTML = '<button class="x" aria-label="Хаах" data-close>×</button>' + html; ov.classList.add('on'); const i = dlg.querySelector('input'); i && i.focus(); }
 function close() { stopTimers(); ov.classList.remove('on'); dlg.innerHTML = ''; }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2800); }
-const warn = `<div class="smsbox"><b>📱 Нууц үггүй, нэг SMS-ээр нэвтэрнэ. SMS-ийн тусгай дугаарын үнэ 150₮. 90 хоног дахин төлөхгүй.</b><br>SMS-ийн 150₮ (эсвэл 150 нэгж)-ийг таны үүрэн оператор утасны данс/тооцооноос суутгана.</div>`;
+const warn = `<div class="smsbox"><b>📱 Нууц үггүй, нэг SMS-ээр нэвтэрнэ. SMS-ийн тусгай дугаарын үнэ 150₮. Нэвтэрсэн төхөөрөмжөөсөө дахин ороход SMS илгээх шаардлагагүй.</b><br>SMS-ийн 150₮ (эсвэл 150 нэгж)-ийг таны үүрэн оператор утасны данс/тооцооноос суутгана. Гарах товч дарсан, хөтчийн түүхээ цэвэрлэсэн эсвэл 90 хоног ороогүй тохиолдолд л дахин SMS шаардлагатай.</div>`;
 
 function detail(id) {
   const f = films.find(x => x.id === id); if (!f) return;
@@ -119,7 +119,7 @@ async function startAuth(phone) {
   <div class="amt" style="margin:10px 0">${esc(data.text || '')} → ${esc(data.shortcode || '')}</div>
   ${mobile && data.smsUri ? `<a class="btn pri full" href="${esc(data.smsUri)}">SMS илгээх</a>` : ''}
   <p class="note" style="text-align:center">SMS-ийн 150₮-ийг таны үүрэн оператор суутгана.</p><p id="aw" style="text-align:center;margin-top:14px">⏳ Таны SMS-ийг хүлээж байна…</p>
-  <div class="hint">SMS илгээсний дараа энэ хуудас автоматаар нэвтэрнэ. Энэ төхөөрөмж 90 хоног нэвтэрсэн хэвээр байна. Код 5 минут хүчинтэй.</div>`);
+  <div class="hint">SMS илгээсний дараа энэ хуудас автоматаар нэвтэрнэ. Дараа нь энэ төхөөрөмжөөс ороход SMS дахин илгээх шаардлагагүй. Код 5 минут хүчинтэй.</div>`);
   const t0 = Date.now();
   timers.push(setInterval(async () => {
     if (Date.now() - t0 > 310e3) { stopTimers(); $('#aw').textContent = 'Хугацаа дууслаа. Дахин оролдоно уу.'; return; }
