@@ -74,7 +74,7 @@ header{position:sticky}
 <div class="ny" id="ny">❄ <b>Шинэ он гарахад</b> <span class="cd" id="cd" aria-live="off"></span> ❄</div>
 <header><div class="garland" id="garland" aria-hidden="true"></div><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="Shortlykino.mn — Зөвхөн гоё кино"></a>
-  <nav><a href="#films">Кинонууд</a><a href="#trailers">Trailer</a><a href="#mine">Миний кино</a></nav>
+  <nav><a href="#films">Кинонууд</a><a href="#trailers">Trailer</a><a href="#vote">Санал</a><a href="#mine">Миний кино</a></nav>
   <div class="authw"><button class="btn pri" id="authBtn">Нэвтрэх</button><small class="lnote" id="lnote">Нууц үггүй · SMS 150₮</small></div>
 </div></header>
 
@@ -241,6 +241,42 @@ header{position:sticky}
 .step h3{font-size:18px;margin-bottom:6px;font-family:Roboto;font-weight:800}
 .step p{margin:0;color:var(--mut)}
 </style>
+<style>
+.vote{background:linear-gradient(135deg,#1b2350,#332B90);color:#fff;border-radius:22px;padding:clamp(20px,4vw,36px);margin-top:56px;position:relative;overflow:hidden}
+.vote::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(#00AAFF55,transparent 70%)}
+.vote h2{font-size:clamp(24px,3.6vw,36px);text-transform:uppercase}.vote h2 em{font-style:normal;color:#ffd76a}
+.vote .sub{margin:8px 0 18px;color:#cdd3ff;max-width:60ch}
+.vtot{display:inline-block;background:rgb(255 255 255/.12);border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:14px}
+.vl{display:grid;gap:10px;position:relative;z-index:1}
+.vo{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.12);border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.vo.my{border-color:#ffd76a;background:rgb(255 215 106/.12)}
+.vo .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgb(0 170 255/.28),rgb(0 170 255/.08));transition:width .6s;z-index:0}
+.vo>*{position:relative;z-index:1}
+.vo .rk{font:700 18px Oswald,sans-serif;color:#9fb0ff;text-align:center}
+.vo .rk.g{color:#ffd76a}
+.vo b{display:block;font-size:16px}
+.vo .nt{font-size:13px;color:#b9c1f0}
+.vo .who{font-size:12.5px;color:#d9defc;margin-top:4px}
+.vo .who span{display:inline-block;background:rgb(0 0 0/.25);border-radius:6px;padding:1px 6px;margin:2px 4px 0 0;font-variant-numeric:tabular-nums}
+.vo .r{text-align:right;display:grid;gap:6px;justify-items:end}
+.vo .c{font:600 20px Oswald,sans-serif;line-height:1}.vo .c small{font:400 12px Roboto,sans-serif;color:#b9c1f0;display:block}
+.vb{min-height:38px;border-radius:10px;border:0;padding:0 14px;font-weight:800;background:#00AAFF;color:#06103a;white-space:nowrap}
+.vb.on{background:#ffd76a}
+.vadd{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+.vadd input{flex:1 1 220px;min-height:46px;border-radius:12px;border:1px solid rgb(255 255 255/.25);background:rgb(255 255 255/.08);color:#fff;padding:0 14px;font:16px Roboto,sans-serif}
+.vadd input::placeholder{color:#aab3e6}
+.vadd .vb{min-height:46px}
+.vpriv{font-size:12.5px;color:#aab3e6;margin:12px 0 0;position:relative;z-index:1}
+@media(max-width:560px){.vo{grid-template-columns:26px minmax(0,1fr)}.vo .r{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center;justify-content:space-between}}
+</style>
+  <section class="vote" id="vote">
+    <h2>Дараагийн домгийг <em>ТА</em> сонго!</h2>
+    <p class="sub">Ямар домог, үлгэр, зохиолыг кино болгон үзэхийг хүсэж байна вэ? Хамгийн олон санал авсныг бид дараагийн кино болгоно.</p>
+    <span class="vtot" id="vtot">Санал ачаалж байна…</span>
+    <div class="vl" id="vlist"></div>
+    <form class="vadd" id="vadd"><input id="vtitle" maxlength="60" placeholder="Жагсаалтад байхгүй домог, үлгэр, зохиол бичих…" aria-label="Шинэ санал"><button class="vb">+ Нэмж санал өгөх</button></form>
+    <p class="vpriv">Нэг хүн нэг санал өгнө, хүссэн үедээ сольж болно. Санал өгсөн хүний утасны дугаарыг нууцалж (жишээ нь 88••••12) харуулна.</p>
+  </section>
   <div class="sec-h" id="how"><h2>Та киногоо дараах 3 алхмаар үзээрэй. Үүнд:</h2></div>
   <div class="how">
     <div class="step"><b>1</b><h3>Утасны дугаараа оруулаарай</h3><p>Нууц үггүй, нэг SMS-ээр нэвтэрнэ. SMS-ийн тусгай дугаарын үнэ 150₮. Нэвтэрсэн төхөөрөмжөөсөө дахин ороход SMS илгээх шаардлагагүй. Бүртгэлгүй бол шинэ бүртгэл автоматаар үүснэ.</p></div>

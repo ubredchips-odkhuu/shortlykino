@@ -72,6 +72,27 @@ async function trailer(id) {
     : f.pre_price && !me.pre.includes(id) && !hasPlan() ? `<button class="btn pri full" data-pre="${esc(id)}">Урьдчилан захиалах · ${fmt(f.pre_price)}</button>` : '';
   open(`<h2>${esc(f.title)} · trailer</h2><div class="player"><iframe src="${esc(data.url)}" title="${esc(f.title)} trailer" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share;fullscreen" allowfullscreen></iframe></div><div style="margin-top:14px">${cta}</div>`, true);
 }
+// Санал асуулга
+let V = { options: [], total: 0, mine: null };
+async function loadVotes() { const r = await api('/api/vote'); if (r.ok) { V = r.data; renderVotes(); } }
+function renderVotes() {
+  const box = $('#vlist'); if (!box) return;
+  const max = Math.max(1, ...V.options.map(o => o.count));
+  $('#vtot').textContent = V.total ? `Нийт ${V.total} санал` : 'Анхны саналыг та өгөөрэй!';
+  box.innerHTML = V.options.map((o, i) => {
+    const my = V.mine === o.id, pct = V.total ? Math.round(o.count / V.total * 100) : 0;
+    const who = o.voters.length ? `<div class="who">${o.voters.map(v => `<span>${esc(v)}</span>`).join('')}${o.count > o.voters.length ? `<span>+${o.count - o.voters.length}</span>` : ''} санал өгсөн</div>` : '';
+    return `<div class="vo${my ? ' my' : ''}"><i class="fill" style="width:${Math.round(o.count / max * 100)}%"></i><span class="rk${i < 3 && o.count ? ' g' : ''}">${i + 1}</span><div><b>${esc(o.title)}</b>${o.note ? `<span class="nt">${esc(o.note)}</span>` : o.user ? '<span class="nt">Үзэгчийн санал</span>' : ''}${who}</div><div class="r"><span class="c">${o.count}<small>санал · ${pct}%</small></span><button class="vb${my ? ' on' : ''}" data-vote="${o.id}">${my ? '✓ Таны санал' : 'Санал өгөх'}</button></div></div>`;
+  }).join('');
+}
+async function sendVote(body) {
+  const r = await api('/api/vote', { method: 'POST', body: JSON.stringify(body) });
+  if (r.status === 401) { pending = { vote: body }; return auth(); }
+  if (!r.ok) return toast(r.data.error || 'Алдаа гарлаа');
+  V = r.data; renderVotes(); toast('Баярлалаа! Таны санал бүртгэгдлээ');
+  if (window.fbq) fbq('trackCustom', 'Vote');
+}
+
 function all() { renderGrid(); renderTrailers(); renderPlans(); renderMine(); }
 
 const ov = $('#ov'), dlg = $('#dlg');
@@ -131,6 +152,7 @@ async function startAuth(phone) {
 function afterLogin() {
   const p = pending; pending = null;
   if (!p) return close();
+  if (p.vote) { close(); return sendVote(p.vote); }
   if (p.plan) return pay('plan', p.plan);
   const f = films.find(x => x.id === p.id);
   if (p.pre) return (me.pre.includes(p.id) || hasPlan()) ? detail(p.id) : pay('pre', p.id);
@@ -184,12 +206,13 @@ async function play(id, part) {
 function legal(k) { const [t, items] = LEGAL[k]; open(`<div class="legal"><h2>${t}</h2>${items.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}</div>`); }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-open],[data-trailer],[data-buy],[data-pre],[data-ep],[data-close],[data-auth],[data-plan],[data-copy],[data-legal],#authBtn');
+  const t = e.target.closest('[data-open],[data-trailer],[data-buy],[data-pre],[data-ep],[data-close],[data-auth],[data-plan],[data-copy],[data-legal],[data-vote],#authBtn');
   if (e.target === ov) return close();
   if (!t) return;
   const d = t.dataset;
   if ('close' in d) { close(); if (t.tagName !== 'A') return; }
-  if (d.trailer) trailer(d.trailer);
+  if (d.vote) sendVote({ option: +d.vote });
+  else if (d.trailer) trailer(d.trailer);
   else if (d.open) detail(d.open);
   else if (d.ep) { const [i, n] = d.ep.split(':'); play(i, +n); }
   else if (d.buy) { const f = films.find(x => x.id === d.buy); me.user ? (f && canWatch(f) ? detail(d.buy) : pay('film', d.buy)) : (pending = { id: d.buy }, auth()); }
@@ -209,11 +232,15 @@ document.addEventListener('submit', e => {
     const v = $('#ph').value.replace(/\D/g, '');
     if (!/^[6-9]\d{7}$/.test(v)) { $('#e1').textContent = '8 оронтой зөв дугаар оруулна уу'; return; }
     startAuth(v);
+  } else if (e.target.id === 'vadd') {
+    const t = $('#vtitle').value.trim();
+    if (t.length < 2) return toast('Домог, үлгэрийн нэрийг бичнэ үү');
+    sendVote({ title: t }); $('#vtitle').value = '';
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-async function loadMe() { const r = await api('/api/me'); me = r.data.user ? r.data : { user: null, owned: [], pre: [], planUntil: null }; all(); }
+async function loadMe() { const r = await api('/api/me'); me = r.data.user ? r.data : { user: null, owned: [], pre: [], planUntil: null }; all(); loadVotes(); }
 async function init() {
   const [f] = await Promise.all([api('/api/films'), loadMe()]);
   films = f.data.films || []; all();
