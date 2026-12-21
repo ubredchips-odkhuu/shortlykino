@@ -79,7 +79,7 @@ function stopTimers() { timers.forEach(clearInterval); timers = []; }
 function open(html, wide) { stopTimers(); dlg.className = 'dlg' + (wide ? ' wide' : ''); dlg.innerHTML = '<button class="x" aria-label="Хаах" data-close>×</button>' + html; ov.classList.add('on'); const i = dlg.querySelector('input'); i && i.focus(); }
 function close() { stopTimers(); ov.classList.remove('on'); dlg.innerHTML = ''; }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2800); }
-const warn = `<div class="smsbox"><b>📱 Нэвтрэхэд 150₮ төлбөртэй</b><br>Та тусгай дугаарт 1 SMS илгээж дугаараа баталгаажуулна. Үүний төлбөр <b>150₮ (эсвэл 150 нэгж)</b>-ийг <b>таны үүрэн оператор</b> утасны данс/тооцооноос суутгана. Нэг удаа нэвтэрсний дараа тухайн төхөөрөмж <b>90 хоног</b> нэвтэрсэн хэвээр байх тул дахин төлөхгүй.</div>`;
+const warn = `<div class="smsbox"><b>📱 Нууц үггүй, нэг SMS-ээр нэвтэрнэ. SMS-ийн тусгай дугаарын үнэ 150₮. 90 хоног дахин төлөхгүй.</b><br>SMS-ийн 150₮ (эсвэл 150 нэгж)-ийг таны үүрэн оператор утасны данс/тооцооноос суутгана.</div>`;
 
 function detail(id) {
   const f = films.find(x => x.id === id); if (!f) return;
