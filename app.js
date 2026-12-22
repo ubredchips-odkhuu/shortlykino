@@ -110,11 +110,14 @@ function detail(id) {
   const ok = canWatch(f);
   track('ViewContent', { content_ids: [id], content_name: f.title, value: f.price, currency: 'MNT' });
   const parts = Array.from({ length: f.part_count || 1 }, (_, k) => { const n = k + 1, o = ok || n <= f.free_parts; return `<li><button data-ep="${esc(id)}:${n}"><span>${n}-р хэсэг</span><span>${o ? (n <= f.free_parts && !ok ? 'Үнэгүй ▶' : '▶ Үзэх') : '🔒'}</span></button></li>`; }).join('');
-  open(`<div class="det"><div class="poster">${poster(f, i)}</div><div><span class="tag">${esc(f.genre)}</span><h2>${esc(f.title)}</h2><p>${esc(f.length_text)} · ${f.part_count} хэсэг · Монгол хэлээр</p><p>${esc(f.description)}</p><p style="font-size:14px">${esc(f.credits)}</p>
-  ${ok ? '<p><b style="color:var(--ok)">✓ Та энэ киног үзэх эрхтэй</b></p>' : `<div class="price">${fmt(f.price)}</div><button class="btn pri full" data-buy="${esc(id)}">Бүтэн кино худалдаж авах</button><div class="terms"><b>Юу авах вэ?</b><ul><li><b>Нэг удаа</b> төлнө, сар бүрийн төлбөргүй.</li><li>Бүх ${f.part_count || 1} хэсгийг үзнэ.</li><li>Кино «Миний кино» хэсэгт хадгалагдаж, хүссэн үедээ <b>дахин үзнэ</b>.</li><li>Нэг бүртгэлээр 3 хүртэлх төхөөрөмжөөс үзнэ.</li></ul></div>`}
+  const free = f.free_parts && !ok ? `<button class="btn sec full" style="margin-top:8px" data-ep="${esc(id)}:1">▶ 1-р хэсэг үнэгүй</button>` : '';
+  open(`<div class="dtop"><div class="poster">${poster(f, i)}</div><div class="dbuy"><span class="tag">${esc(f.genre)}</span><h2>${esc(f.title)}</h2><p class="dmeta">${esc(f.length_text)} · ${f.part_count} хэсэг · Монгол хэлээр</p>
+  ${ok ? `<p><b style="color:var(--ok)">✓ Та энэ киног үзэх эрхтэй</b></p><button class="btn pri full" data-ep="${esc(id)}:1">▶ Үзэх</button>` : `<div class="dprice"><span>Бүтэн кино</span><b>${fmt(f.price)}</b></div><button class="btn pri full" data-buy="${esc(id)}">Худалдаж авах</button>${free}`}</div></div>
+  <div class="dbody"><p>${esc(f.description)}</p><p style="font-size:14px">${esc(f.credits)}</p>
+  ${ok ? '' : `<div class="terms"><b>Юу авах вэ?</b><ul><li><b>Нэг удаа</b> төлнө, сар бүрийн төлбөргүй.</li><li>Бүх ${f.part_count || 1} хэсгийг үзнэ.</li><li>Кино «Миний кино» хэсэгт хадгалагдаж, хүссэн үедээ <b>дахин үзнэ</b>.</li><li>Нэг бүртгэлээр 3 хүртэлх төхөөрөмжөөс үзнэ.</li></ul></div>`}
   ${f.has_trailer ? `<button class="btn sec full" style="margin-top:10px" data-trailer="${esc(id)}">🎞 Trailer үзэх</button>` : ''}
   <ul class="eps">${parts}</ul>
-  <div class="links"><a class="btn sec" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/t/' + id)}" target="_blank" rel="noopener">Facebook-т хуваалцах</a><button class="btn sec" data-copy="${esc(id)}">Холбоос хуулах</button></div></div></div>`, true);
+  <div class="links"><a class="btn sec" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/t/' + id)}" target="_blank" rel="noopener">Facebook-т хуваалцах</a><button class="btn sec" data-copy="${esc(id)}">Холбоос хуулах</button></div></div>`, true);
 }
 function making(f, i) {
   const done = me.pre.includes(f.id), pl = hasPlan(), stages = Array.isArray(f.stages) ? f.stages : [];
